@@ -34,6 +34,7 @@ On Lotus:
 
 ```sh
 sbatch scripts/lotus.sbatch                 # all strategies, 1-48 processes
+sbatch scripts/nodes.sbatch                 # all strategies, 1-16 nodes
 sbatch scripts/lotus_mpi_latency.sbatch     # Allreduce vs. Reduce + Bcast, 1-8 nodes
 ```
 
@@ -41,37 +42,47 @@ To add a strategy, put a new `.c` file in `strategies/` and add it to the `Makef
 
 ## Results
 
-One Lotus node (AMD EPYC 7352), median of 3 runs. This run used 5-letter passwords
-(a-z only, 11,881,376 candidates); the program now uses all 95 printable characters.
+### 1 to 16 nodes
 
-**Full sweep** (every candidate is checked)
+Full sweep: every 5-character password is checked (95⁵ = 7,737,809,375), 48 processes per
+node, median of 3 runs. Efficiency is relative to 48 processes of the same strategy.
 
-| Processes | collective | speedup | async | speedup |
-|---:|---:|---:|---:|---:|
-| 1 | 4.675 s | 1.00× | 4.638 s | 1.00× |
-| 2 | 2.447 s | 1.91× | 2.393 s | 1.94× |
-| 4 | 1.223 s | 3.82× | 1.215 s | 3.82× |
-| 8 | 0.631 s | 7.41× | 0.615 s | 7.54× |
+| Processes | collective | async | direct |
+|---:|---:|---:|---:|
+| 48 | 76.82 s | 71.80 s | 74.32 s |
+| 96 | 40.02 s | 36.23 s | 36.27 s |
+| 192 | 21.31 s | 18.22 s | 18.26 s |
+| 384 | 11.58 s | 9.32 s | 9.22 s |
+| 768 | 7.50 s | 5.01 s | 4.81 s |
+| Efficiency at 768 | 64% | 90% | 97% |
 
-**Early termination** (target in the middle, stop when found)
-
-| Processes | collective | async |
-|---:|---:|---:|
-| 1 | 2.407 s | 2.401 s |
-| 2 | 1.226 s | 1.185 s |
-| 4 | 0.614 s | 0.585 s |
-| 8 | 0.315 s | 0.306 s |
-
-![Full-sweep scaling](results/job27836/fullsweep.svg)
+![Scaling from 48 to 768 processes](results/job29327/nodes.svg)
 
 **Why it looks like this**
 
-* Scaling is close to linear because ranks split the work evenly and talk rarely.
-* Async was about 2.5% faster at 8 processes in the full sweep, where collective spent
-  about 0.05 s syncing. At 2 and 4 processes the runs overlap, so it is a tie.
-* `direct`, more than 8 processes, and multiple nodes have not been measured yet. That is where a
-  bigger difference could show up.
+* `collective` falls behind as processes are added: at 768 it takes 56% longer than `direct`.
+  The likely reason is that all ranks meet after every batch, about 5,000 times, and each
+  time wait for the slowest one.
+* `async` and `direct` only check for a message between batches, so they keep scaling. They
+  are nearly tied up to 384 processes. At 768 `direct` is about 4% faster, but 3 runs are
+  too few to be sure.
+* Efficiency slightly above 100% is noise: the 48-process runs of `direct` varied from 72 to
+  76 s.
+* Stopping early after a password is found has not been measured on several nodes yet.
 
-Measured on 2026-11-12 with commit `36f4cdb`; the code has been rewritten since, with
-the same search and the same way of communicating. Raw data:
-[`results/job27836`](results/job27836).
+Measured on 2026-12-26 with commit `f96357e`. Raw data: [`results/job29327`](results/job29327).
+
+### Earlier run: 1 to 8 processes
+
+One node (AMD EPYC 7352), 5-letter passwords (a-z only, 11,881,376 candidates), median of 3
+runs. `direct` did not exist yet.
+
+| Processes | Full sweep: collective | async | Stop when found: collective | async |
+|---:|---:|---:|---:|---:|
+| 1 | 4.675 s | 4.638 s | 2.407 s | 2.401 s |
+| 2 | 2.447 s | 2.393 s | 1.226 s | 1.185 s |
+| 4 | 1.223 s | 1.215 s | 0.614 s | 0.585 s |
+| 8 | 0.631 s | 0.615 s | 0.315 s | 0.306 s |
+
+With this few processes the strategies are almost tied. Measured on 2026-11-12 with commit
+`36f4cdb`, before the code was rewritten. Raw data: [`results/job27836`](results/job27836).

@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/plot.py results/full_<job>.csv chart.svg "Title" "where it ran"
 
-Speedup is T(1) / T(p), using the medians of the same strategy.
+Speedup compares medians of the same strategy with its smallest run. If that run
+used more than 1 process, its own speedup is assumed to be ideal.
 """
 
 import csv
@@ -27,10 +28,9 @@ def summarize(path):
 
     summary = []
     for (strategy, p), times in groups.items():
-        if (strategy, 1) not in groups:
-            sys.exit("no 1-process run for %s" % strategy)
+        smallest = min(n for s, n in groups if s == strategy)
         median = statistics.median(times)
-        speedup = statistics.median(groups[(strategy, 1)]) / median
+        speedup = smallest * statistics.median(groups[(strategy, smallest)]) / median
         summary.append({"strategy": strategy, "nprocs": p, "runs": len(times),
                         "median_wall_s": median, "max_wall_s": max(times),
                         "speedup": speedup, "efficiency_pct": 100 * speedup / p})
@@ -89,7 +89,7 @@ def panel(x0, y0, w, h, title, ylabel, series, procs, ymin, ymax, reference=None
                    % (X(p), y0 + top + ph + 16, p))
     out.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" class="axis"/>'
                % (x0 + left, x0 + left + pw, y0 + top + ph, y0 + top + ph))
-    out.append('<text x="%.1f" y="%.1f" class="label" text-anchor="middle">MPI processes (one node)</text>'
+    out.append('<text x="%.1f" y="%.1f" class="label" text-anchor="middle">MPI processes</text>'
                % (x0 + left + pw / 2, y0 + h - 6))
     out.append('<text transform="translate(%.1f,%.1f) rotate(-90)" class="label" '
                'text-anchor="middle">%s</text>' % (x0 + 14, y0 + top + ph / 2, ylabel))
@@ -149,9 +149,9 @@ def chart(summary, title, path, meta_line):
     parts += panel(0, top, pw, h, "Median wall time", "seconds",
                    {s: [(r["nprocs"], r["median_wall_s"]) for r in by[s]] for s in strategies},
                    procs, 0, tmax * 1.08)
-    parts += panel(pw, top, pw, h, "Speedup vs. own 1-process median", "speedup (log scale)",
+    parts += panel(pw, top, pw, h, "Speedup vs. own %d-process median" % procs[0], "speedup (log scale)",
                    {s: [(r["nprocs"], r["speedup"]) for r in by[s]] for s in strategies},
-                   procs, 0.9, max(procs) * 1.15, reference=[(p, p) for p in procs],
+                   procs, 0.9 * procs[0], max(procs) * 1.15, reference=[(p, p) for p in procs],
                    ref_label="ideal", log_y=True)
     emin = min(r["efficiency_pct"] for r in summary)
     emax = max(r["efficiency_pct"] for r in summary)
