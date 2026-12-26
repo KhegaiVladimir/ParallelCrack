@@ -15,7 +15,7 @@ Each file in [`strategies/`](strategies) is a separate program.
 | [`collective`](strategies/collective.c) | After every batch all ranks meet in `MPI_Allreduce`. Simple, but everyone waits for the slowest. |
 | [`async`](strategies/async.c) | Ranks report to rank 0, which tells everyone to stop. Nobody waits, but rank 0 has extra work. |
 | [`direct`](strategies/direct.c) | The rank that finds the password messages everyone itself. No coordinator. |
-| [`nonblocking`](strategies/nonblocking.c) | Like `collective`, but with `MPI_Iallreduce`: ranks keep searching while the answer is collected. Not measured on Lotus yet. |
+| [`nonblocking`](strategies/nonblocking.c) | Like `collective`, but with `MPI_Iallreduce`: ranks keep searching while the answer is collected. |
 
 The search itself is in [`search.h`](search.h) and is the same for all of them: rank `r` of
 `P` tries passwords `r, r+P, r+2P, ...`
@@ -48,30 +48,30 @@ To add a strategy, put a new `.c` file in `strategies/` and add it to the `Makef
 Full sweep: every 5-character password is checked (95⁵ = 7,737,809,375), 48 processes per
 node, median of 3 runs. Efficiency is relative to 48 processes of the same strategy.
 
-| Processes | collective | async | direct |
-|---:|---:|---:|---:|
-| 48 | 76.82 s | 71.80 s | 74.32 s |
-| 96 | 40.02 s | 36.23 s | 36.27 s |
-| 192 | 21.31 s | 18.22 s | 18.26 s |
-| 384 | 11.58 s | 9.32 s | 9.22 s |
-| 768 | 7.50 s | 5.01 s | 4.81 s |
-| Efficiency at 768 | 64% | 90% | 97% |
+| Processes | collective | async | direct | nonblocking |
+|---:|---:|---:|---:|---:|
+| 48 | 78.58 s | 72.38 s | 71.77 s | 72.52 s |
+| 96 | 39.81 s | 35.99 s | 35.90 s | 36.03 s |
+| 192 | 21.24 s | 18.18 s | 18.22 s | 18.25 s |
+| 384 | 11.53 s | 9.20 s | 9.32 s | 9.22 s |
+| 768 | 7.62 s | 4.99 s | 4.79 s | 4.84 s |
+| Efficiency at 768 | 64% | 91% | 94% | 94% |
 
-![Scaling from 48 to 768 processes](results/job29327/nodes.svg)
+![Scaling from 48 to 768 processes](results/job29329/nodes.svg)
 
 **Why it looks like this**
 
-* `collective` falls behind as processes are added: at 768 it takes 56% longer than `direct`.
-  The likely reason is that all ranks meet after every batch, about 5,000 times, and each
-  time wait for the slowest one.
-* `async` and `direct` only check for a message between batches, so they keep scaling. They
-  are nearly tied up to 384 processes. At 768 `direct` is about 4% faster, but 3 runs are
-  too few to be sure.
-* Efficiency slightly above 100% is noise: the 48-process runs of `direct` varied from 72 to
-  76 s.
-* Stopping early after a password is found has not been measured on several nodes yet.
+* `collective` falls behind as processes are added: at 768 it takes 58% longer than
+  `nonblocking`. All ranks meet after every batch, about 5,000 times, and each time wait for
+  the slowest one.
+* `nonblocking` shares the same information but searches while the answer is collected, and
+  that brings efficiency from 64% to 94%. So waiting is the main cost, not the messages.
+  It also uses one reduction per round instead of two, which may explain a small part.
+* `direct` and `nonblocking` are tied. `async` is about 4% slower than `direct` at 768, the
+  same as in an earlier run ([`results/job29327`](results/job29327)).
+* Stopping early after a password is found has not been measured on several nodes.
 
-Measured on 2026-12-26 with commit `f96357e`. Raw data: [`results/job29327`](results/job29327).
+Measured on 2026-12-26 with commit `2f36df6`. Raw data: [`results/job29329`](results/job29329).
 
 ### Earlier run: 1 to 8 processes
 

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<style>.title{font-size:14px;font-weight:600;fill:#0b0b0b}.label{font-size:12px;fill:#52514e}.tick{font-size:11px;fill:#52514e}.grid{stroke:#e4e3df;stroke-width:1}.axis{stroke:#8a8983;stroke-width:1}.ref{fill:none;stroke:#8a8983;stroke-width:1.5;stroke-dasharray:5 4}</style>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="16" y="24" class="title" style="font-size:16px">ParallelCrack — Full sweep (median of 3 runs per point)</text>
+<text x="16" y="44" class="label">Lotus, 1-16 nodes with 48 processes each · length 5, 95 characters · SLURM job 29329</text>
+<line x1="590" x2="612" y1="20" y2="20" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="601" cy="20" r="4" fill="#2a78d6"/>
+<text x="618" y="24" class="label">collective</text>
+<line x1="710" x2="732" y1="20" y2="20" stroke="#eb6834" stroke-width="2"/>
+<circle cx="721" cy="20" r="4" fill="#eb6834"/>
+<text x="738" y="24" class="label">async</text>
+<line x1="830" x2="852" y1="20" y2="20" stroke="#2f9e62" stroke-width="2"/>
+<circle cx="841" cy="20" r="4" fill="#2f9e62"/>
+<text x="858" y="24" class="label">direct</text>
+<line x1="950" x2="972" y1="20" y2="20" stroke="#7a5cc4" stroke-width="2"/>
+<circle cx="961" cy="20" r="4" fill="#7a5cc4"/>
+<text x="978" y="24" class="label">nonblocking</text>
+<text x="56.0" y="72.0" class="title">Median wall time</text>
+<line x1="56.0" x2="346.0" y1="358.0" y2="358.0" class="grid"/>
+<text x="50.0" y="362.0" class="tick" text-anchor="end">0</text>
+<line x1="56.0" x2="346.0" y1="294.8" y2="294.8" class="grid"/>
+<text x="50.0" y="298.8" class="tick" text-anchor="end">20</text>
+<line x1="56.0" x2="346.0" y1="231.7" y2="231.7" class="grid"/>
+<text x="50.0" y="235.7" class="tick" text-anchor="end">40</text>
+<line x1="56.0" x2="346.0" y1="168.5" y2="168.5" class="grid"/>
+<text x="50.0" y="172.5" class="tick" text-anchor="end">60</text>
+<line x1="56.0" x2="346.0" y1="105.4" y2="105.4" class="grid"/>
+<text x="50.0" y="109.4" class="tick" text-anchor="end">80</text>
+<text x="56.0" y="374.0" class="tick" text-anchor="middle">48</text>
+<text x="128.5" y="374.0" class="tick" text-anchor="middle">96</text>
+<text x="201.0" y="374.0" class="tick" text-anchor="middle">192</text>
+<text x="273.5" y="374.0" class="tick" text-anchor="middle">384</text>
+<text x="346.0" y="374.0" class="tick" text-anchor="middle">768</text>
+<line x1="56.0" x2="346.0" y1="358.0" y2="358.0" class="axis"/>
+<text x="201.0" y="394.0" class="label" text-anchor="middle">MPI processes</text>
+<text transform="translate(14.0,222.0) rotate(-90)" class="label" text-anchor="middle">seconds</text>
+<polyline points="56.0,109.9 128.5,232.3 201.0,290.9 273.5,321.6 346.0,333.9" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="56.0" cy="109.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=48: 78.583</title></circle>
+<circle cx="128.5" cy="232.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=96: 39.814</title></circle>
+<circle cx="201.0" cy="290.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=192: 21.238</title></circle>
+<circle cx="273.5" cy="321.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=384: 11.528</title></circle>
+<circle cx="346.0" cy="333.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=768: 7.620</title></circle>
+<polyline points="56.0,129.4 128.5,244.4 201.0,300.6 273.5,329.0 346.0,342.2" fill="none" stroke="#eb6834" stroke-width="2"/>
+<circle cx="56.0" cy="129.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=48: 72.385</title></circle>
+<circle cx="128.5" cy="244.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=96: 35.991</title></circle>
+<circle cx="201.0" cy="300.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=192: 18.176</title></circle>
+<circle cx="273.5" cy="329.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=384: 9.200</title></circle>
+<circle cx="346.0" cy="342.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=768: 4.993</title></circle>
+<polyline points="56.0,131.4 128.5,244.6 201.0,300.5 273.5,328.6 346.0,342.9" fill="none" stroke="#2f9e62" stroke-width="2"/>
+<circle cx="56.0" cy="131.4" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=48: 71.766</title></circle>
+<circle cx="128.5" cy="244.6" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=96: 35.905</title></circle>
+<circle cx="201.0" cy="300.5" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=192: 18.215</title></circle>
+<circle cx="273.5" cy="328.6" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=384: 9.323</title></circle>
+<circle cx="346.0" cy="342.9" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=768: 4.787</title></circle>
+<polyline points="56.0,129.0 128.5,244.2 201.0,300.4 273.5,328.9 346.0,342.7" fill="none" stroke="#7a5cc4" stroke-width="2"/>
+<circle cx="56.0" cy="129.0" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=48: 72.523</title></circle>
+<circle cx="128.5" cy="244.2" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=96: 36.034</title></circle>
+<circle cx="201.0" cy="300.4" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=192: 18.250</title></circle>
+<circle cx="273.5" cy="328.9" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=384: 9.221</title></circle>
+<circle cx="346.0" cy="342.7" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=768: 4.837</title></circle>
+<text x="416.0" y="72.0" class="title">Speedup vs. own 48-process median</text>
+<line x1="416.0" x2="706.0" y1="348.5" y2="348.5" class="grid"/>
+<text x="410.0" y="352.5" class="tick" text-anchor="end">48</text>
+<line x1="416.0" x2="706.0" y1="286.0" y2="286.0" class="grid"/>
+<text x="410.0" y="290.0" class="tick" text-anchor="end">96</text>
+<line x1="416.0" x2="706.0" y1="223.6" y2="223.6" class="grid"/>
+<text x="410.0" y="227.6" class="tick" text-anchor="end">192</text>
+<line x1="416.0" x2="706.0" y1="161.1" y2="161.1" class="grid"/>
+<text x="410.0" y="165.1" class="tick" text-anchor="end">384</text>
+<line x1="416.0" x2="706.0" y1="98.6" y2="98.6" class="grid"/>
+<text x="410.0" y="102.6" class="tick" text-anchor="end">768</text>
+<text x="416.0" y="374.0" class="tick" text-anchor="middle">48</text>
+<text x="488.5" y="374.0" class="tick" text-anchor="middle">96</text>
+<text x="561.0" y="374.0" class="tick" text-anchor="middle">192</text>
+<text x="633.5" y="374.0" class="tick" text-anchor="middle">384</text>
+<text x="706.0" y="374.0" class="tick" text-anchor="middle">768</text>
+<line x1="416.0" x2="706.0" y1="358.0" y2="358.0" class="axis"/>
+<text x="561.0" y="394.0" class="label" text-anchor="middle">MPI processes</text>
+<text transform="translate(374.0,222.0) rotate(-90)" class="label" text-anchor="middle">speedup (log scale)</text>
+<polyline points="416.0,348.5 488.5,286.0 561.0,223.6 633.5,161.1 706.0,98.6" class="ref"/>
+<text x="702.0" y="90.6" class="tick" text-anchor="end">ideal</text>
+<polyline points="416.0,348.5 488.5,287.2 561.0,230.6 633.5,175.5 706.0,138.2" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="416.0" cy="348.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=48: 48.000</title></circle>
+<circle cx="488.5" cy="287.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=96: 94.741</title></circle>
+<circle cx="561.0" cy="230.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=192: 177.608</title></circle>
+<circle cx="633.5" cy="175.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=384: 327.205</title></circle>
+<circle cx="706.0" cy="138.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=768: 495.022</title></circle>
+<polyline points="416.0,348.5 488.5,285.5 561.0,223.9 633.5,162.6 706.0,107.5" fill="none" stroke="#eb6834" stroke-width="2"/>
+<circle cx="416.0" cy="348.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=48: 48.000</title></circle>
+<circle cx="488.5" cy="285.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=96: 96.536</title></circle>
+<circle cx="561.0" cy="223.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=192: 191.157</title></circle>
+<circle cx="633.5" cy="162.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=384: 377.650</title></circle>
+<circle cx="706.0" cy="107.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=768: 695.827</title></circle>
+<polyline points="416.0,348.5 488.5,286.1 561.0,224.9 633.5,164.5 706.0,104.5" fill="none" stroke="#2f9e62" stroke-width="2"/>
+<circle cx="416.0" cy="348.5" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=48: 48.000</title></circle>
+<circle cx="488.5" cy="286.1" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=96: 95.941</title></circle>
+<circle cx="561.0" cy="224.9" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=192: 189.113</title></circle>
+<circle cx="633.5" cy="164.5" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=384: 369.476</title></circle>
+<circle cx="706.0" cy="104.5" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=768: 719.633</title></circle>
+<polyline points="416.0,348.5 488.5,285.5 561.0,224.1 633.5,162.6 706.0,104.5" fill="none" stroke="#7a5cc4" stroke-width="2"/>
+<circle cx="416.0" cy="348.5" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=48: 48.000</title></circle>
+<circle cx="488.5" cy="285.5" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=96: 96.605</title></circle>
+<circle cx="561.0" cy="224.1" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=192: 190.747</title></circle>
+<circle cx="633.5" cy="162.6" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=384: 377.505</title></circle>
+<circle cx="706.0" cy="104.5" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=768: 719.686</title></circle>
+<text x="776.0" y="72.0" class="title">Parallel efficiency</text>
+<line x1="776.0" x2="1066.0" y1="358.0" y2="358.0" class="grid"/>
+<text x="770.0" y="362.0" class="tick" text-anchor="end">60</text>
+<line x1="776.0" x2="1066.0" y1="297.6" y2="297.6" class="grid"/>
+<text x="770.0" y="301.6" class="tick" text-anchor="end">70</text>
+<line x1="776.0" x2="1066.0" y1="237.1" y2="237.1" class="grid"/>
+<text x="770.0" y="241.1" class="tick" text-anchor="end">80</text>
+<line x1="776.0" x2="1066.0" y1="176.7" y2="176.7" class="grid"/>
+<text x="770.0" y="180.7" class="tick" text-anchor="end">90</text>
+<line x1="776.0" x2="1066.0" y1="116.2" y2="116.2" class="grid"/>
+<text x="770.0" y="120.2" class="tick" text-anchor="end">100</text>
+<text x="776.0" y="374.0" class="tick" text-anchor="middle">48</text>
+<text x="848.5" y="374.0" class="tick" text-anchor="middle">96</text>
+<text x="921.0" y="374.0" class="tick" text-anchor="middle">192</text>
+<text x="993.5" y="374.0" class="tick" text-anchor="middle">384</text>
+<text x="1066.0" y="374.0" class="tick" text-anchor="middle">768</text>
+<line x1="776.0" x2="1066.0" y1="358.0" y2="358.0" class="axis"/>
+<text x="921.0" y="394.0" class="label" text-anchor="middle">MPI processes</text>
+<text transform="translate(734.0,222.0) rotate(-90)" class="label" text-anchor="middle">efficiency (%)</text>
+<polyline points="776.0,116.2 848.5,116.2 921.0,116.2 993.5,116.2 1066.0,116.2" class="ref"/>
+<text x="1062.0" y="108.2" class="tick" text-anchor="end">ideal</text>
+<polyline points="776.0,116.2 848.5,124.1 921.0,161.5 993.5,205.6 1066.0,331.1" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="776.0" cy="116.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=48: 100.000</title></circle>
+<circle cx="848.5" cy="124.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=96: 98.689</title></circle>
+<circle cx="921.0" cy="161.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=192: 92.504</title></circle>
+<circle cx="993.5" cy="205.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=384: 85.210</title></circle>
+<circle cx="1066.0" cy="331.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>collective, p=768: 64.456</title></circle>
+<polyline points="776.0,116.2 848.5,112.8 921.0,118.9 993.5,126.2 1066.0,173.0" fill="none" stroke="#eb6834" stroke-width="2"/>
+<circle cx="776.0" cy="116.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=48: 100.000</title></circle>
+<circle cx="848.5" cy="112.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=96: 100.558</title></circle>
+<circle cx="921.0" cy="118.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=192: 99.561</title></circle>
+<circle cx="993.5" cy="126.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=384: 98.346</title></circle>
+<circle cx="1066.0" cy="173.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>async, p=768: 90.602</title></circle>
+<polyline points="776.0,116.2 848.5,116.6 921.0,125.3 993.5,139.1 1066.0,154.3" fill="none" stroke="#2f9e62" stroke-width="2"/>
+<circle cx="776.0" cy="116.2" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=48: 100.000</title></circle>
+<circle cx="848.5" cy="116.6" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=96: 99.939</title></circle>
+<circle cx="921.0" cy="125.3" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=192: 98.496</title></circle>
+<circle cx="993.5" cy="139.1" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=384: 96.218</title></circle>
+<circle cx="1066.0" cy="154.3" r="4" fill="#2f9e62" stroke="#fcfcfb" stroke-width="2"><title>direct, p=768: 93.702</title></circle>
+<polyline points="776.0,116.2 848.5,112.4 921.0,120.2 993.5,126.4 1066.0,154.2" fill="none" stroke="#7a5cc4" stroke-width="2"/>
+<circle cx="776.0" cy="116.2" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=48: 100.000</title></circle>
+<circle cx="848.5" cy="112.4" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=96: 100.630</title></circle>
+<circle cx="921.0" cy="120.2" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=192: 99.347</title></circle>
+<circle cx="993.5" cy="126.4" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=384: 98.309</title></circle>
+<circle cx="1066.0" cy="154.2" r="4" fill="#7a5cc4" stroke="#fcfcfb" stroke-width="2"><title>nonblocking, p=768: 93.709</title></circle>
+</svg>
