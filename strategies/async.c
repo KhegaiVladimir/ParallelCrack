@@ -60,8 +60,16 @@ static long coordinator(void)
 
 int main(int argc, char **argv)
 {
+    MPI_Init(&argc, &argv);
     setup(argc, argv);
-    long found = rank == 0 ? coordinator() : worker();
+
+    long found;
+    if (rank == 0) {
+        found = coordinator();
+    } else {
+        found = worker();
+    }
+
     report("async", found);
     MPI_Finalize();
     return 0;

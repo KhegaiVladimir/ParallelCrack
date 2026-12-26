@@ -3,7 +3,7 @@
 #SBATCH --partition=compute
 #SBATCH --nodes=1
 #SBATCH --ntasks=48
-#SBATCH --time=00:30:00
+#SBATCH --time=01:00:00
 #SBATCH --output=results/bench-%j.out
 
 # Usage: sbatch scripts/lotus.sbatch
@@ -11,10 +11,10 @@
 
 set -eo pipefail
 
-STRATEGIES=${STRATEGIES:-"collective async"}
+STRATEGIES=${STRATEGIES:-"collective async direct"}
 PROCS=${PROCS:-"1 2 4 8 16 32 48"}
 REPEATS=${REPEATS:-5}
-LENGTH=${LENGTH:-5}
+LENGTH=${LENGTH:-4}
 
 module load OpenSSL/3
 make
@@ -22,7 +22,7 @@ make
 echo "commit=$(git rev-parse HEAD) node=$SLURM_JOB_NODELIST"
 lscpu | grep "Model name"
 
-total=$((26 ** LENGTH))
+total=$((95 ** LENGTH))
 middle=$((total / 2))
 
 # run <csv file> <expected "found,tried"> <program arguments...>

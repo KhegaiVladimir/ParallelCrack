@@ -6,6 +6,7 @@
 
 int main(int argc, char **argv)
 {
+    MPI_Init(&argc, &argv);
     setup(argc, argv);
 
     long i = rank, found = -1;

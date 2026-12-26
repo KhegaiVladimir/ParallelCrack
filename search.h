@@ -9,21 +9,22 @@
 #include <string.h>
 
 #define CHECK 2000      /* passwords to try between talking to other ranks */
-#define MAX_LENGTH 12
+#define SYMBOLS 95      /* printable ASCII, from space (32) to ~ (126) */
+#define MAX_LENGTH 9    /* 95^10 does not fit in a long */
 
 static int rank, size;
-static int length;               /* password length, letters a-z */
-static long total;               /* 26 ^ length, all possible passwords */
+static int length;               /* password length */
+static long total;               /* 95 ^ length, all possible passwords */
 static unsigned char target[32]; /* hash of the password we look for */
 static long tried = 0;           /* passwords this rank has checked */
 static double start;
 
-/* 0 -> "aaaa", 1 -> "aaab", 2 -> "aaac", ... */
+/* 0 -> "    ", 1 -> "   !", 2 -> "   \"", ... (32 is the first printable character) */
 static void number_to_password(long number, char *password)
 {
     for (int i = length - 1; i >= 0; i--) {
-        password[i] = (char)('a' + number % 26);
-        number /= 26;
+        password[i] = (char)(32 + number % SYMBOLS);
+        number /= SYMBOLS;
     }
     password[length] = '\0';
 }
@@ -63,17 +64,22 @@ static long search_batch(long *i)
  */
 static void setup(int argc, char **argv)
 {
-    MPI_Init(&argc, &argv);
     MPI_Comm_rank(MPI_COMM_WORLD, &rank);
     MPI_Comm_size(MPI_COMM_WORLD, &size);
 
-    length = argc > 1 ? atoi(argv[1]) : 0;
-    total = 1;
-    for (int i = 0; i < length && i < MAX_LENGTH; i++) {
-        total *= 26;
+    long number = 0;
+    if (argc > 1) {
+        length = atoi(argv[1]);
+    }
+    if (argc > 2) {
+        number = atol(argv[2]);
     }
 
-    long number = argc > 2 ? atol(argv[2]) : 0;
+    total = 1;
+    for (int i = 0; i < length && i < MAX_LENGTH; i++) {
+        total *= SYMBOLS;
+    }
+
     if (length < 1 || length > MAX_LENGTH || number < 0 || number >= total) {
         if (rank == 0) {
             fprintf(stderr, "Usage: %s <length 1-%d> [password number]\n", argv[0], MAX_LENGTH);
@@ -82,9 +88,13 @@ static void setup(int argc, char **argv)
         exit(1);
     }
 
-    char password[MAX_LENGTH + 1];
-    number_to_password(number, password);
-    hash(argc > 2 ? password : "no match", target);
+    if (argc > 2) {
+        char password[MAX_LENGTH + 1];
+        number_to_password(number, password);
+        hash(password, target);
+    } else {
+        hash("no match", target);
+    }
 
     MPI_Barrier(MPI_COMM_WORLD);
     start = MPI_Wtime();

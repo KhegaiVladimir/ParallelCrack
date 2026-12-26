@@ -21,15 +21,15 @@ check() {
 for program in "$@"; do
     # No match: every password is tried exactly once, and the program still stops.
     for np in 1 2 3 4; do
-        check $np "-1,17576"  $program 3
-        check $np "-1,456976" $program 4
+        check $np "-1,9025"   $program 2
+        check $np "-1,857375" $program 3
     done
-    check 8 "-1,26" $program 1
+    check 8 "-1,95" $program 1
 
     # The password is found, no matter which rank owns it.
-    for number in 0 1 7 12345 456975; do
+    for number in 0 1 7 12345 857374; do
         for np in 1 2 4 5; do
-            check $np "$number,*" $program 4 $number
+            check $np "$number,*" $program 3 $number
         done
     done
     check 8 "5,*" $program 1 5
