@@ -11,7 +11,7 @@
 
 set -eo pipefail
 
-STRATEGIES=${STRATEGIES:-"collective async direct"}
+STRATEGIES=${STRATEGIES:-"collective async direct nonblocking"}
 PROCS=${PROCS:-"1 2 4 8 16 32 48"}
 REPEATS=${REPEATS:-5}
 LENGTH=${LENGTH:-4}

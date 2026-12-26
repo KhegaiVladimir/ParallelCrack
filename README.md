@@ -15,6 +15,7 @@ Each file in [`strategies/`](strategies) is a separate program.
 | [`collective`](strategies/collective.c) | After every batch all ranks meet in `MPI_Allreduce`. Simple, but everyone waits for the slowest. |
 | [`async`](strategies/async.c) | Ranks report to rank 0, which tells everyone to stop. Nobody waits, but rank 0 has extra work. |
 | [`direct`](strategies/direct.c) | The rank that finds the password messages everyone itself. No coordinator. |
+| [`nonblocking`](strategies/nonblocking.c) | Like `collective`, but with `MPI_Iallreduce`: ranks keep searching while the answer is collected. Not measured on Lotus yet. |
 
 The search itself is in [`search.h`](search.h) and is the same for all of them: rank `r` of
 `P` tries passwords `r, r+P, r+2P, ...`

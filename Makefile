@@ -12,7 +12,7 @@ SSL=$(shell brew --prefix openssl@3)
 CFLAGS=-Wall -Wextra -Werror -g -O3 -I$(SSL)/include -L$(SSL)/lib
 endif
 
-all: collective async direct
+all: collective async direct nonblocking
 
 collective: strategies/collective.c search.h
 	$(MPICC) $(CFLAGS) -o $@ strategies/collective.c -lcrypto
@@ -23,8 +23,11 @@ async: strategies/async.c search.h
 direct: strategies/direct.c search.h
 	$(MPICC) $(CFLAGS) -o $@ strategies/direct.c -lcrypto
 
+nonblocking: strategies/nonblocking.c search.h
+	$(MPICC) $(CFLAGS) -o $@ strategies/nonblocking.c -lcrypto
+
 test: all
-	bash scripts/test.sh collective async direct
+	bash scripts/test.sh collective async direct nonblocking
 
 # separate benchmark: MPI_Allreduce vs. MPI_Reduce + MPI_Bcast
 BUILD=build
@@ -33,6 +36,6 @@ mpi-latency: scripts/mpi_latency.c
 	$(MPICC) $(CFLAGS) -o $(BUILD)/mpi_latency scripts/mpi_latency.c
 
 clean:
-	rm -rf collective async direct $(BUILD) *.dSYM
+	rm -rf collective async direct nonblocking $(BUILD) *.dSYM
 
 .PHONY: all test mpi-latency clean

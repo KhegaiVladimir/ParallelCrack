@@ -3,6 +3,7 @@
 /collective
 /async
 /direct
+/nonblocking
 *.dSYM/
 
 # Local benchmark output. Archived cluster runs (results/job*/) are committed.
