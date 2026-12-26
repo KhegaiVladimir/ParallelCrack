@@ -1,34 +1,20 @@
 # Build output
 /build/
-*.o
-*.obj
+/collective
+/async
+/direct
+*.dSYM/
 
-# Compiled binaries produced by the Makefile
-/parallelcrack
-/bin/
-
-# Locally generated benchmark artifacts (never commit machine-specific runs):
-# CSVs, plots, metadata, result archives, and SLURM .out/.err logs all land in
-# results/. Ignore everything there except the explanatory README.
-# Exception: archived cluster runs under results/lotus/ are committed, because
-# the numbers quoted in the docs need to be traceable to raw data.
+# Local benchmark output. Archived cluster runs (results/job*/) are committed.
 results/*
-!results/README.md
-!results/lotus/
+!results/job*/
 
-# Synthetic encrypted test files generated at runtime
-*.enc
-tests/tmp/
-
-# SLURM output files
+# Generated at runtime
 slurm-*.out
-*.sbatch.log
+mpi-latency-*.out
 
-# Editor / OS noise
+# Editor / OS / Python noise
 .DS_Store
 *.swp
 compile_commands.json
-
-# Python bytecode cache (from benchmarks/plot.py)
 __pycache__/
-*.pyc
